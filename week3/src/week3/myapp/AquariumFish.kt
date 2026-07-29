@@ -24,13 +24,9 @@ class Plecostomus: FishAction, FishColor {
     }
 }
 
-//interface FishAction  {
-//    fun eat()
-//    abstract class AquariumFish : FishAction {
-//        abstract val color: String
-//        override fun eat() = println("yum")
-//    }
-//}
+interface FishAction  {
+    fun eat()
+}
 class Shark: FishAction, FishColor {
     override val color = "grey"
     override fun eat() {

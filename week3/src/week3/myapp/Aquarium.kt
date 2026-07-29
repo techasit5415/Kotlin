@@ -17,7 +17,7 @@ open class Aquarium (var length: Int = 100, var width: Int = 20, open var height
          open var volume: Int
         get() = width * height * length / 1000  // 1000 cm^3 = 1 liter
         set(value){
-            height = ((value * 1000) / (width * length)).toInt()
+            height = ((value * 1000) / (width * length))
         }
     open var shape: String = "Rectangle"
     open var water: Double = 0.0

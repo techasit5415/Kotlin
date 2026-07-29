@@ -1,6 +1,8 @@
 package week3.myapp
 
-import com.sun.org.apache.xml.internal.security.keys.keyresolver.KeyResolver.length
+import week3.myapp.decor.Decoration
+import week3.myapp.decor.Decoration2
+import week3.myapp.decor.Direction
 
 fun buildAquarium() {
     val myAquarium = Aquarium(length=25,width = 25,height = 40)
@@ -11,9 +13,14 @@ fun buildAquarium() {
     myTower.printSize()
 }
 fun main (args: Array<String>) {
-    buildAquarium()
-    makeFish()
+//    buildAquarium()
+//    makeFish()
+//    makeDecorations()
 
+    // Testing Enums
+    println(Direction.EAST.name)
+    println(Direction.EAST.ordinal)
+    println(Direction.EAST.degrees)
 }
 fun makeFish() {
     val shark = Shark()
@@ -24,3 +31,25 @@ fun makeFish() {
     pleco.eat()
 }
 
+fun makeDecorations() {
+    println("--- Testing Data Classes ---")
+    val decoration1 = Decoration("granite")
+    println(decoration1)
+
+    val decoration2 = Decoration("slate")
+    println(decoration2)
+
+    val decoration3 = Decoration("slate")
+    println(decoration3)
+    println(decoration1.equals(decoration2))
+    println(decoration3.equals(decoration2))
+
+
+    val d5 = Decoration2("crystal", "wood", "diver")
+    println(d5)
+
+    // Assign only rock and diver, skipping wood using _
+    val (rock, _, diver) = d5
+    println(rock)
+    println(diver)
+}
